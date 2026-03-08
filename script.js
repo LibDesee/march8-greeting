@@ -127,8 +127,8 @@ function createPetal() {
 // Interactive hearts effect on button click
 playBtn.addEventListener('click', () => {
     // Number of hearts
-    for(let i=0; i<40; i++) {
-        setTimeout(() => createHeart(playBtn), Math.random() * 500);
+    for(let i=0; i<120; i++) {
+        setTimeout(() => createHeart(playBtn), Math.random() * 800);
     }
 });
 
