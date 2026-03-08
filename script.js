@@ -124,47 +124,56 @@ function createPetal() {
     petalsContainer.appendChild(petal);
 }
 
-// Interactive confetti effect on button click
+// Interactive hearts effect on button click
 playBtn.addEventListener('click', () => {
-    for(let i=0; i<30; i++) {
-        createConfetti(playBtn);
+    // Number of hearts
+    for(let i=0; i<40; i++) {
+        setTimeout(() => createHeart(playBtn), Math.random() * 500);
     }
 });
 
-function createConfetti(button) {
+function createHeart(button) {
     const rect = button.getBoundingClientRect();
-    const confetti = document.createElement('div');
+    const heart = document.createElement('div');
     
-    const colors = ['#ff758c', '#ff7eb3', '#fecfef', '#ffffff', '#ffd1ff'];
-    const color = colors[Math.floor(Math.random() * colors.length)];
+    // Heart SVG as background
+    heart.style.position = 'fixed';
+    heart.style.width = '24px';
+    heart.style.height = '24px';
+    heart.style.backgroundImage = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23ff4d6d\'><path d=\'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\'/></svg>")';
+    heart.style.backgroundSize = 'contain';
+    heart.style.backgroundRepeat = 'no-repeat';
+    heart.style.zIndex = '100';
     
-    confetti.style.position = 'fixed';
-    confetti.style.width = '8px';
-    confetti.style.height = '8px';
-    confetti.style.backgroundColor = color;
-    confetti.style.borderRadius = '50%';
-    confetti.style.zIndex = '100';
-    confetti.style.left = `${rect.left + rect.width / 2}px`;
-    confetti.style.top = `${rect.top + rect.height / 2}px`;
-    confetti.style.pointerEvents = 'none';
+    // Start position (around the button)
+    const startX = rect.left + rect.width / 2 + (Math.random() * 40 - 20);
+    const startY = rect.top + rect.height / 2;
     
-    document.body.appendChild(confetti);
+    heart.style.left = `${startX}px`;
+    heart.style.top = `${startY}px`;
+    heart.style.pointerEvents = 'none';
+    heart.style.opacity = '1';
     
-    const angle = Math.random() * Math.PI * 2;
-    const velocity = 5 + Math.random() * 10;
-    const tx = Math.cos(angle) * velocity * 20;
-    const ty = Math.sin(angle) * velocity * 20 - 50;
+    document.body.appendChild(heart);
     
-    confetti.animate([
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+    // Randomize movement
+    const tx = (Math.random() - 0.5) * 200; // spread horizontally
+    const ty = -Math.random() * 300 - 100;    // float upwards
+    const rotate = (Math.random() - 0.5) * 90;
+    const scale = Math.random() * 0.8 + 0.5; // size variation
+    const duration = 1500 + Math.random() * 1000;
+    
+    heart.animate([
+        { transform: `translate(0, 0) scale(0) rotate(0deg)`, opacity: 0, offset: 0 },
+        { transform: `translate(${tx * 0.2}px, ${ty * -0.2}px) scale(${scale}) rotate(${rotate * 0.5}deg)`, opacity: 1, offset: 0.1 },
+        { transform: `translate(${tx}px, ${ty}px) scale(${scale}) rotate(${rotate}deg)`, opacity: 0, offset: 1 }
     ], {
-        duration: 800 + Math.random() * 400,
+        duration: duration,
         easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         fill: 'forwards'
     });
     
     setTimeout(() => {
-        confetti.remove();
-    }, 1200);
+        heart.remove();
+    }, duration);
 }
