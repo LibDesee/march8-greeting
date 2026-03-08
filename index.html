@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Марта | 8 Наурыз | March 8</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SEO & Meta Tags -->
+    <meta name="description" content="A beautiful congratulatory website for Women's Day (March 8th) featuring multi-language support.">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-container">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Floating Petals -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <main class="app-container">
+        <!-- Header & Language Switcher -->
+        <header class="header">
+            <div class="lang-switcher">
+                <button class="lang-btn" data-lang="kk">ҚАЗ</button>
+                <button class="lang-btn active" data-lang="ru">РУС</button>
+                <button class="lang-btn" data-lang="en">ENG</button>
+            </div>
+        </header>
+
+        <!-- Main Card Section -->
+        <section class="card-container">
+            <div class="glass-card" id="greetingCard">
+                <div class="card-content">
+                    <div class="flower-icon">
+                        <!-- Elegant Flower SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22V12M12 12C12 12 7.5 7 5.5 8.5C3.5 10 6 15 12 12ZM12 12C12 12 16.5 7 18.5 8.5C20.5 10 18 15 12 12ZM12 12C12 12 9.5 4 12 2C14.5 4 12 12 12 12Z" stroke="url(#paint0_linear)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 15C9 17 8 20 8 20M12 17C14 19 15 21 15 21" stroke="url(#paint0_linear)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FF758C" />
+                                    <stop offset="1" stop-color="#FF7EB3" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <!-- Greeting Text -->
+                    <h1 id="titleText" class="title">С 8 Марта!</h1>
+                    <h2 id="subtitleText" class="subtitle">С праздником весны, красоты и женственности!</h2>
+                    <div class="divider"></div>
+                    <p id="messageText" class="message">
+                        Желаем вам крепкого здоровья, настоящего женского счастья, весеннего настроения и бесконечной радости. Оставайтесь всегда такими же прекрасными, любимыми и неповторимыми! Улыбайтесь чаще, ведь ваша улыбка украшает этот мир!
+                    </p>
+                    <!-- Action Button -->
+                    <button class="action-button" id="playMusicBtn">
+                        <span id="btnText">Подарить улыбку</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Local Script -->
+    <script src="script.js"></script>
+</body>
+</html>
